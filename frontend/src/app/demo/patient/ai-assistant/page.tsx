@@ -18,20 +18,28 @@ export default function AIAssistantPage() {
   const [user, setUser] = useState<UserProfile | null>(null);
 
   useEffect(() => {
-    const token = typeof window !== "undefined" ? localStorage.getItem("mediflow_token") : null;
+    const token = typeof window !== "undefined"
+      ? (localStorage.getItem("careslot_token") || localStorage.getItem("mediflow_token"))
+      : null;
     if (!token) { router.replace("/demo/patient/auth"); return; }
 
     authApi.me()
       .then(res => {
         const merged = {
-          ...(typeof window !== "undefined" ? JSON.parse(localStorage.getItem("mediflow_user") || "{}") : {}),
+          ...(typeof window !== "undefined"
+            ? JSON.parse(
+                localStorage.getItem("careslot_user") ||
+                localStorage.getItem("mediflow_user") ||
+                "{}"
+              )
+            : {}),
           ...res.user,
         };
         setUser(merged);
       })
       .catch(() => {
         try {
-          const cached = localStorage.getItem("mediflow_user");
+          const cached = localStorage.getItem("careslot_user") || localStorage.getItem("mediflow_user");
           if (cached) setUser(JSON.parse(cached));
           else router.replace("/demo/patient/auth");
         } catch { router.replace("/demo/patient/auth"); }

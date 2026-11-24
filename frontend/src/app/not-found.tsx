@@ -58,11 +58,11 @@ export default function NotFound() {
         <div className="mt-10 pt-6 border-t border-bgSoft dark:border-white/10 flex items-center justify-center gap-4 text-xs text-primary/60 dark:text-white/50">
           <span>Need clinical technical assistance?</span>
           <a
-            href="mailto:support@mediflow.ai"
+            href="mailto:support@careslot.ai"
             className="inline-flex items-center gap-1 text-accent font-medium hover:underline"
           >
             <HelpCircle className="w-3.5 h-3.5" />
-            support@mediflow.ai
+            support@careslot.ai
           </a>
         </div>
       </div>

@@ -53,14 +53,20 @@ export default function PatientProfilePage() {
   const [successMessage, setSuccessMessage] = useState("");
 
   useEffect(() => {
-    const token = typeof window !== "undefined" ? localStorage.getItem("mediflow_token") : null;
+    const token = typeof window !== "undefined"
+      ? (localStorage.getItem("careslot_token") || localStorage.getItem("mediflow_token"))
+      : null;
     if (!token) {
       router.replace("/demo/patient/auth");
       return;
     }
 
     try {
-      const cached = JSON.parse(localStorage.getItem("mediflow_user") || "{}");
+      const cached = JSON.parse(
+        localStorage.getItem("careslot_user") ||
+        localStorage.getItem("mediflow_user") ||
+        "{}"
+      );
       if (cached && cached.name) {
         setUser(cached);
         setFormData(cached);
@@ -71,12 +77,19 @@ export default function PatientProfilePage() {
       .then((res) => {
         if (res.user) {
           const merged = {
-            ...(typeof window !== "undefined" ? JSON.parse(localStorage.getItem("mediflow_user") || "{}") : {}),
+            ...(typeof window !== "undefined"
+              ? JSON.parse(
+                  localStorage.getItem("careslot_user") ||
+                  localStorage.getItem("mediflow_user") ||
+                  "{}"
+                )
+              : {}),
             ...res.user,
           };
           setUser(merged);
           setFormData(merged);
           if (typeof window !== "undefined") {
+            localStorage.setItem("careslot_user", JSON.stringify(merged));
             localStorage.setItem("mediflow_user", JSON.stringify(merged));
           }
         }
@@ -94,6 +107,7 @@ export default function PatientProfilePage() {
       const updatedUser = { ...user, ...formData };
       setUser(updatedUser);
       if (typeof window !== "undefined") {
+        localStorage.setItem("careslot_user", JSON.stringify(updatedUser));
         localStorage.setItem("mediflow_user", JSON.stringify(updatedUser));
       }
 

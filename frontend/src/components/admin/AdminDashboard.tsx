@@ -206,7 +206,7 @@ export default function AdminDashboard({ activeTab }: { activeTab: string }) {
             <div className="absolute right-20 -bottom-16 w-[150px] h-[150px] rounded-full bg-white/4 pointer-events-none" />
             
             <div className="relative z-1">
-              <div className="text-xl font-extrabold mb-1">Welcome to MediFlow Admin Portal 🔑</div>
+              <div className="text-xl font-extrabold mb-1">Welcome to CareSlot AI Admin Portal 🔑</div>
               <div className="text-sm opacity-80">Hospital operations, staffing & master schedule dashboard</div>
             </div>
           </div>

@@ -43,7 +43,17 @@ export default function HealthChat() {
 
   const user =
     typeof window !== "undefined"
-      ? (() => { try { return JSON.parse(localStorage.getItem("mediflow_user") || "{}"); } catch { return {}; } })()
+      ? (() => {
+          try {
+            return JSON.parse(
+              localStorage.getItem("careslot_user") ||
+              localStorage.getItem("mediflow_user") ||
+              "{}"
+            );
+          } catch {
+            return {};
+          }
+        })()
       : {};
   const userName: string = user?.name || "there";
 
@@ -51,7 +61,7 @@ export default function HealthChat() {
     setTyping(true);
     const t = setTimeout(() => {
       setTyping(false);
-      pushAI(`Hi ${userName}! 👋 I'm your MediFlow Clinical Assistant. Please describe your symptoms, or upload a photo if you have a visible issue (e.g., a rash or swelling).`);
+      pushAI(`Hi ${userName}! 👋 I'm your CareSlot Clinical Assistant. Please describe your symptoms, or upload a photo if you have a visible issue (e.g., a rash or swelling).`);
     }, 800);
     return () => clearTimeout(t);
   }, [userName]);
@@ -179,26 +189,25 @@ export default function HealthChat() {
     setPhase("result");
 
     try {
-      const risk = result.triage?.risk ?? "LOW";
+      const rawRisk = (result.triage?.risk ?? "NORMAL").toUpperCase();
       const normalizedRisk =
-        risk.toLowerCase().includes("emergency") ||
-          risk.toLowerCase().includes("high") ||
-          risk.toLowerCase().includes("critical")
+        rawRisk.includes("EMERGENCY") || rawRisk.includes("CRITICAL")
+          ? "EMERGENCY"
+          : rawRisk.includes("HIGH") || rawRisk.includes("WARNING")
           ? "HIGH"
-          : risk.toLowerCase().includes("moderate") ||
-            risk.toLowerCase().includes("medium")
-            ? "MEDIUM"
-            : "LOW";
+          : "NORMAL";
 
       const historyEntry = {
         patient: user.id,
         type: "assessment",
         riskLevel: normalizedRisk,
-        confidence: (result.triage?.confidence ?? 0) / 100,
+        confidence: result.triage?.confidence ?? 0,
         aiSummary: result.decision?.recommendation ?? result.triage?.reason ?? "",
         severity: result.triage?.reason ?? "",
         specialist: result.decision?.specialistNeeded ?? "General Physician",
-        suggestions: result.triage?.keySymptoms
+        suggestions: normalizedRisk === "EMERGENCY"
+          ? ["Call 108 now", "Do not drive yourself"]
+          : result.triage?.keySymptoms
           ? result.triage.keySymptoms.map((s) => `Monitor: ${s}`)
           : [],
         symptoms: result.triage?.keySymptoms?.join(", ") ?? "",
@@ -455,7 +464,7 @@ export default function HealthChat() {
       setTyping(true);
       setTimeout(() => {
         setTyping(false);
-        pushAI(`Hi ${userName}! 👋 I'm your MediFlow Clinical Assistant. Tell me — what symptoms are you experiencing today?`);
+        pushAI(`Hi ${userName}! 👋 I'm your CareSlot Clinical Assistant. Tell me — what symptoms are you experiencing today?`);
       }, 800);
     }, 100);
   };
@@ -481,7 +490,7 @@ export default function HealthChat() {
           <Bot size={22} className="text-white" />
         </div>
         <div>
-          <h3 className="font-semibold text-[#111B21] text-[16px] leading-tight">MediFlow Triage AI</h3>
+          <h3 className="font-semibold text-[#111B21] text-[16px] leading-tight">CareSlot Triage AI</h3>
           <p className="text-[#667781] text-[13px]">online</p>
         </div>
       </div>

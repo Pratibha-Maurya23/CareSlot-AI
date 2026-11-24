@@ -6,6 +6,8 @@ import { LayoutDashboard, HeartPulse, Bot, Calendar, History, LogOut, Activity, 
 import { useRouter, usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 
+import { CareSlotLogo } from "@/components/ui/CareSlotLogo";
+
 export type PatientTab =
   | "overview"
   | "profile"
@@ -47,6 +49,10 @@ export function PatientSidebar({ activeTab, onTabChange, patientName, riskLabel,
 
   const handleLogout = () => {
     try {
+      localStorage.removeItem("careslot_token");
+      localStorage.removeItem("careslot_user");
+      localStorage.removeItem("careslot_appointments");
+      localStorage.removeItem("careslot_recommended_doctors");
       localStorage.removeItem("mediflow_token");
       localStorage.removeItem("mediflow_user");
       localStorage.removeItem("mediflow_appointments");
@@ -58,15 +64,13 @@ export function PatientSidebar({ activeTab, onTabChange, patientName, riskLabel,
   return (
     <aside className="w-full md:w-64 shrink-0 bg-white border-r border-bgSoft flex flex-col md:h-screen sticky top-0 z-20 shadow-sm">
 
-      {/* MediFlow AI Brand Logo */}
-      <div className="px-6 py-5 border-b border-bgSoft">
+      {/* CareSlot AI Brand Logo */}
+      <div className="px-5 py-4 border-b border-bgSoft">
         <Link href="/demo/patient/dashboard" className="flex items-center gap-2.5 group">
-          <div className="w-9 h-9 rounded-xl bg-[#1B4965] flex items-center justify-center shrink-0 shadow-sm group-hover:scale-105 transition-transform">
-            <Activity size={18} color="white" />
-          </div>
+          <CareSlotLogo size="sm" showText={false} />
           <div>
             <h1 className="font-bold text-[#0F172A] text-[16px] leading-tight flex items-center gap-1">
-              MediFlow <span className="text-accent font-extrabold">AI</span>
+              CareSlot <span className="text-accent font-extrabold">AI</span>
             </h1>
             <p className="text-[#64748B] text-[11px] font-medium">Patient Portal</p>
           </div>

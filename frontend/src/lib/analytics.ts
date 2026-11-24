@@ -1,5 +1,5 @@
 /**
- * MediFlow AI — Privacy-Preserving Analytics System
+ * CareSlot AI — Privacy-Preserving Analytics System
  * 
  * Compliant with HIPAA and GDPR/DPDP principles:
  * - Does not send Protected Health Information (PHI)
@@ -17,7 +17,7 @@ type AnalyticsEvent = {
 export const hasAnalyticsConsent = (): boolean => {
   if (typeof window === "undefined") return false;
   try {
-    const consent = localStorage.getItem("mediflow_cookie_consent");
+    const consent = localStorage.getItem("careslot_cookie_consent") || localStorage.getItem("mediflow_cookie_consent");
     return consent === "all";
   } catch {
     return false;
@@ -40,7 +40,7 @@ export const trackPageView = (url: string) => {
 
   // Developer console logger in dev mode
   if (process.env.NODE_ENV === "development") {
-    console.log(`[MediFlow Analytics] PageView: ${url}`);
+    console.log(`[CareSlot Analytics] PageView: ${url}`);
   }
 };
 

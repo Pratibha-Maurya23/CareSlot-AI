@@ -9,7 +9,7 @@ export function CookieConsent() {
 
   useEffect(() => {
     try {
-      const consent = localStorage.getItem("mediflow_cookie_consent");
+      const consent = localStorage.getItem("careslot_cookie_consent") || localStorage.getItem("mediflow_cookie_consent");
       if (!consent) {
         // Short delay for smooth slide-in
         const timer = setTimeout(() => setIsVisible(true), 1200);
@@ -22,16 +22,18 @@ export function CookieConsent() {
 
   const handleAcceptAll = () => {
     try {
+      localStorage.setItem("careslot_cookie_consent", "all");
       localStorage.setItem("mediflow_cookie_consent", "all");
-      window.dispatchEvent(new Event("mediflow_cookie_consent_updated"));
+      window.dispatchEvent(new Event("careslot_cookie_consent_updated"));
     } catch { }
     setIsVisible(false);
   };
 
   const handleEssentialOnly = () => {
     try {
+      localStorage.setItem("careslot_cookie_consent", "essential");
       localStorage.setItem("mediflow_cookie_consent", "essential");
-      window.dispatchEvent(new Event("mediflow_cookie_consent_updated"));
+      window.dispatchEvent(new Event("careslot_cookie_consent_updated"));
     } catch { }
     setIsVisible(false);
   };
@@ -64,7 +66,7 @@ export function CookieConsent() {
               </button>
             </div>
             <p className="text-xs text-primary/80 dark:text-white/70 mt-1.5 leading-relaxed">
-              MediFlow AI uses essential cookies to ensure safe clinical session authentication and HIPAA-aligned telemetry. We do not use third-party advertising cookies. Learn more in our{" "}
+              CareSlot AI uses essential cookies to ensure safe clinical session authentication and HIPAA-aligned telemetry. We do not use third-party advertising cookies. Learn more in our{" "}
               <Link
                 href="/privacy"
                 className="text-accent underline font-medium hover:text-secondary transition-colors"

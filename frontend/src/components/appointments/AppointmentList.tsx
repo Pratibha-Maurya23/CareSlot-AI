@@ -19,8 +19,8 @@ export default function AppointmentList() {
       try {
         let docId = "";
         try {
-          const docStr = localStorage.getItem("mediflow_doctor_user");
-          const u = docStr ? JSON.parse(docStr) : JSON.parse(localStorage.getItem("mediflow_user") || "{}");
+          const docStr = localStorage.getItem("careslot_doctor_user") || localStorage.getItem("mediflow_doctor_user");
+          const u = docStr ? JSON.parse(docStr) : JSON.parse(localStorage.getItem("careslot_user") || localStorage.getItem("mediflow_user") || "{}");
           if (u.role === "doctor") docId = u.id || u._id || u.doctorId;
           console.log('[AppointmentList] Doctor user:', u);
           console.log('[AppointmentList] docId resolved:', docId);

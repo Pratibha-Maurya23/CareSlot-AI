@@ -27,7 +27,7 @@ export default function PatientAuthPage() {
   // Auto-redirect if already logged in as patient
   useEffect(() => {
     try {
-      const token = localStorage.getItem("mediflow_token");
+      const token = localStorage.getItem("careslot_token") || localStorage.getItem("mediflow_token");
       if (token) router.replace("/demo/patient/dashboard");
     } catch { }
   }, [router]);
@@ -104,6 +104,8 @@ export default function PatientAuthPage() {
         router.push("/demo/patient/dashboard");
       } else {
         const res = await authApi.login({ email, password, platform: 'patient' });
+        localStorage.setItem("careslot_token", res.token);
+        localStorage.setItem("careslot_user", JSON.stringify(res.user));
         localStorage.setItem("mediflow_token", res.token);
         localStorage.setItem("mediflow_user", JSON.stringify(res.user));
         router.push("/demo/patient/dashboard");
@@ -127,7 +129,7 @@ export default function PatientAuthPage() {
           <div className="w-16 h-16 bg-gradient-to-br from-primary to-accent rounded-2xl flex items-center justify-center mx-auto shadow-md">
             <UserCircle className="text-white" size={32} />
           </div>
-          <h2 className="font-display text-2xl text-primary font-bold text-center mt-4">MediFlow AI</h2>
+          <h2 className="font-display text-2xl text-primary font-bold text-center mt-4">CareSlot AI</h2>
           <p className="text-secondary text-sm text-center mt-1 px-4">Your personal AI health companion</p>
 
           {/* Anti-spam honeypot input field (Item 18) */}
@@ -269,7 +271,7 @@ export default function PatientAuthPage() {
           <div className="mt-4 bg-bgSoft rounded-xl p-3 flex gap-2 items-start">
             <ShieldCheck className="text-success shrink-0 mt-0.5" size={16} />
             <p className="text-xs text-primary/60 leading-relaxed">
-              Your data is securely handled by the MediFlow backend server.
+              Your data is securely handled by the CareSlot AI backend server.
             </p>
           </div>
 

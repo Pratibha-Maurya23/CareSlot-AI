@@ -3,6 +3,7 @@ import {
   LayoutDashboard, Calendar, FileText, Stethoscope,
   Settings, Activity, LogOut, ChevronRight
 } from 'lucide-react';
+import { CareSlotLogo } from '../ui/CareSlotLogo';
 
 const NAV_ITEMS = [
   { icon: LayoutDashboard, label: 'Dashboard', id: 'dashboard', badge: null },
@@ -16,7 +17,7 @@ export default function Sidebar({ activePage, onNavigate }: { activePage: string
 
   useEffect(() => {
     try {
-      const stored = localStorage.getItem('mediflow_doctor_user');
+      const stored = localStorage.getItem('careslot_doctor_user') || localStorage.getItem('mediflow_doctor_user');
       if (stored) {
         const u = JSON.parse(stored);
         if (u?.name) setDoctorName(u.name);
@@ -27,6 +28,8 @@ export default function Sidebar({ activePage, onNavigate }: { activePage: string
 
   const handleLogout = () => {
     try {
+      localStorage.removeItem('careslot_doctor_token');
+      localStorage.removeItem('careslot_doctor_user');
       localStorage.removeItem('mediflow_doctor_token');
       localStorage.removeItem('mediflow_doctor_user');
     } catch { }
@@ -37,12 +40,10 @@ export default function Sidebar({ activePage, onNavigate }: { activePage: string
     <aside className="fixed top-0 left-0 bottom-0 w-[260px] bg-primary flex flex-col z-50 overflow-hidden">
       {/* Logo */}
       <div className="p-5 flex items-center gap-3 border-b border-white/10 mb-2">
-        <div className="w-10 h-10 rounded-xl bg-accent flex items-center justify-center flex-shrink-0">
-          <Activity size={22} color="white" />
-        </div>
+        <CareSlotLogo size="sm" showText={false} />
         <div className="text-white">
-          <h2 className="text-base font-extrabold leading-none tracking-tight">MediFlow</h2>
-          <span className="text-[10px] font-medium text-white/55 block mt-0.5">Healthcare Portal</span>
+          <h2 className="text-base font-extrabold leading-none tracking-tight">CareSlot <span className="text-accent">AI</span></h2>
+          <span className="text-[10px] font-medium text-white/55 block mt-0.5">Doctor Portal</span>
         </div>
       </div>
 

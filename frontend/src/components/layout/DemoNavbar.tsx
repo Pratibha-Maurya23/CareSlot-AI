@@ -6,6 +6,8 @@ import { useRouter } from "next/navigation";
 import { useMediFlowStore } from "../../store/useMediFlowStore";
 import { ProgressBar } from "../ui/ProgressBar";
 
+import { CareSlotLogo } from "../ui/CareSlotLogo";
+
 interface DemoNavbarProps {
   showBack?: boolean;
   backHref?: string;
@@ -44,10 +46,7 @@ export const DemoNavbar: React.FC<DemoNavbarProps> = ({
             </button>
           )}
           <div className="flex items-center gap-2">
-            <Activity className="text-accent" size={24} />
-            <span className="font-display font-bold text-primary text-lg hidden sm:block">
-              MediFlow AI
-            </span>
+            <CareSlotLogo size="sm" showText={true} />
             <span className="text-primary/30 mx-1 hidden sm:block">/</span>
             <span className="font-semibold text-primary text-sm sm:text-base truncate">
               {title}

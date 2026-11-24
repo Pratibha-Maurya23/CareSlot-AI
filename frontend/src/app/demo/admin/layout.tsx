@@ -13,7 +13,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
   useEffect(() => {
     if (isAuthPage) return;
-    const token = localStorage.getItem("mediflow_admin_token");
+    const token = localStorage.getItem("careslot_admin_token") || localStorage.getItem("mediflow_admin_token");
     if (!token) {
       router.replace("/demo/admin/auth");
     } else {

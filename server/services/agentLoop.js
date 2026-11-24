@@ -2,6 +2,9 @@ const fs = require('fs');
 const path = require('path');
 const { callLLM, callLLMMessages } = require('./groqClient');
 const logger = require('../utils/logger');
+const { retrieveContext, formatEvidence } = require('./ragService');
+
+const MAX_QUESTIONS = Number(process.env.MAX_QUESTIONS) || 8;
 
 const getPrompt = (id) => {
   const prompts = JSON.parse(
@@ -48,7 +51,20 @@ const questioningAgent = async (symptoms, history) => {
 // Step 2: Assess urgency
 const triageAgent = async (symptoms, history) => {
   const systemPrompt = getPrompt('triage_system');
-  const userMessage = `
+
+  // Build retrieval query from symptoms plus only role==='user' turns in history
+  const userTurns = (history || [])
+    .filter(turn => turn.role === 'user' && turn.content)
+    .map(turn => turn.content.trim());
+  const userFollowUps = userTurns.filter(text => text !== symptoms.trim());
+  const query = [symptoms.trim(), ...userFollowUps].filter(Boolean).join('. ');
+
+  logger.debug(`RAG retrieval query: ${query}`);
+
+  const items = await retrieveContext(query, 5);
+  logger.debug(`RAG top titles: ${items.map(i => i.title).join(', ')}`);
+
+  let userMessage = `
     Patient symptoms: ${symptoms}
     Full conversation: ${JSON.stringify(history)}
     Assess urgency and return ONLY this JSON:
@@ -59,11 +75,21 @@ const triageAgent = async (symptoms, history) => {
       "keySymptoms": ["symptom1", "symptom2"]
     }
   `;
+
+  if (items && items.length > 0) {
+    userMessage += `\nRetrieved reference cases:\n${formatEvidence(items)}\n`;
+  }
+
   const raw = await callLLM(systemPrompt, userMessage);
+  const evidence = items.map(i => ({ title: i.title, risk: i.risk, score: i.score }));
+
   try {
-    return JSON.parse(cleanJSON(raw));
+    const parsed = JSON.parse(cleanJSON(raw));
+    return typeof parsed === 'object' && parsed !== null
+      ? { ...parsed, evidence }
+      : { risk: 'HIGH', confidence: 0, reason: raw, keySymptoms: [], evidence };
   } catch {
-    return { risk: 'NORMAL', confidence: 0.5, reason: raw, keySymptoms: [] };
+    return { risk: 'HIGH', confidence: 0, reason: raw, keySymptoms: [], evidence };
   }
 };
 
@@ -81,10 +107,49 @@ const decisionAgent = async (triageResult, symptoms) => {
     }
   `;
   const raw = await callLLM(systemPrompt, userMessage);
+  let result;
+  try {
+    result = JSON.parse(cleanJSON(raw));
+  } catch {
+    result = { action: 'BOOK_APPOINTMENT', recommendation: raw, specialistNeeded: 'general' };
+  }
+
+  if (triageResult && triageResult.risk === 'EMERGENCY') {
+    result.action = 'EMERGENCY_CALL';
+    result.recommendation = 'Call 108 (emergency services) immediately. Do not drive yourself. Sit down, stay calm and keep your phone with you until help arrives.';
+  }
+
+  return result;
+};
+
+// Step 0: Controller — decides ASK or TRIAGE
+const controllerAgent = async (symptoms, history, questionCount) => {
+  const systemPrompt = getPrompt('controller_system');
+
+  // Same multi-turn format as questioningAgent
+  const messages = [
+    { role: 'system', content: systemPrompt },
+    { role: 'user', content: `Patient initial symptoms: ${symptoms}` },
+  ];
+
+  // Replay conversation history as actual chat turns
+  for (const turn of history) {
+    if (turn.role === 'user' || turn.role === 'assistant') {
+      messages.push({ role: turn.role, content: turn.content });
+    }
+  }
+
+  messages.push({
+    role: 'user',
+    content: `Questions asked so far: ${questionCount}. Based on the conversation, return your decision as JSON.`
+  });
+
+  const raw = await callLLMMessages(messages);
   try {
     return JSON.parse(cleanJSON(raw));
   } catch {
-    return { action: 'BOOK_APPOINTMENT', recommendation: raw, specialistNeeded: 'general' };
+    // Parse failure: safe fallback — use questioningAgent
+    return { decision: 'ASK', red_flag: false, confidence: 0, missing: [], question: '' };
   }
 };
 
@@ -94,34 +159,76 @@ const runAgentLoop = async (session) => {
 
   logger.debug(`Agent loop triggered for session ${session._id}, questionCount: ${questionCount}`);
 
-  // ✅ 3 questions max (questionCount tracks patient *answers*, not agent questions)
-  if (questionCount < 3) {
-    const question = await questioningAgent(symptoms, conversationHistory);
+    // ── Controller: agent decides whether to ask or triage ──────────────────
+    const c = await controllerAgent(symptoms, conversationHistory, questionCount);
 
-    // ✅ Save agent's question into history so next call sees it
-    session.conversationHistory.push({ role: 'assistant', content: question });
-    await session.save();
+    logger.debug(`Controller decision for session ${session._id}: decision=${c.decision}, red_flag=${c.red_flag}, confidence=${c.confidence}, missing=${JSON.stringify(c.missing)}`);
 
-    logger.debug(`Agent generated follow-up question for session ${session._id}`);
+    // Append to agentTrace
+    if (!session.agentTrace) session.agentTrace = [];
+    session.agentTrace.push({
+      questionCount,
+      decision: c.decision,
+      red_flag: c.red_flag,
+      confidence: c.confidence,
+      missing: c.missing,
+      question: c.question,
+      timestamp: new Date().toISOString(),
+    });
+
+    // ── Triage decision logic ───────────────────────────────────────────────
+    const shouldTriage =
+      (c.red_flag === true)
+      || (c.decision === 'TRIAGE' && c.confidence >= 0.8)
+      || (questionCount >= MAX_QUESTIONS);
+
+    // Never triage on first turn unless red_flag
+    const willTriage = shouldTriage && (questionCount > 0 || c.red_flag === true);
+
+    if (!willTriage) {
+      // Use controller's question if provided, else fall back to questioningAgent
+      const question = (c.question && c.question.trim())
+        ? c.question.trim()
+        : await questioningAgent(symptoms, conversationHistory);
+
+      // ✅ Save agent's question into history so next call sees it
+      session.conversationHistory.push({ role: 'assistant', content: question });
+      await session.save();
+
+      logger.debug(`Agent generated follow-up question for session ${session._id}`);
+
+      return {
+        state: 'QUESTIONING',
+        nextQuestion: question,
+      done: false,
+      };
+    }
+
+    // Enough info — triage now
+    logger.info(`Running final triage & decision agents for session ${session._id}`);
+    await session.save(); // save trace before expensive LLM calls
+
+    const triage = await triageAgent(symptoms, conversationHistory);
+    const decision = await decisionAgent(triage, symptoms);
+
+    // Determine stoppedBy reason
+    let stoppedBy;
+    if (c.red_flag === true) stoppedBy = 'red_flag';
+    else if (questionCount >= MAX_QUESTIONS) stoppedBy = 'max_questions';
+    else stoppedBy = 'confident';
 
     return {
-      state: 'QUESTIONING',
-      nextQuestion: question,
-      done: false
+      state: 'DECIDED',
+      triage,
+      decision,
+    done: true,
+      controller: {
+        questionsAsked: questionCount,
+        redFlag: c.red_flag,
+        confidence: c.confidence,
+        stoppedBy,
+      },
     };
-  }
-
-  // Enough info — triage now
-  logger.info(`Running final triage & decision agents for session ${session._id}`);
-  const triage = await triageAgent(symptoms, conversationHistory);
-  const decision = await decisionAgent(triage, symptoms);
-
-  return {
-    state: 'DECIDED',
-    triage,
-    decision,
-    done: true
   };
-};
 
-module.exports = { runAgentLoop };
+  module.exports = { runAgentLoop };

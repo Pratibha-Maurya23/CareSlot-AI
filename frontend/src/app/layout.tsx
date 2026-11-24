@@ -33,11 +33,11 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL || "https://mediflow-ai.vercel.app"
+    process.env.NEXT_PUBLIC_SITE_URL || "https://careslot-ai.vercel.app"
   ),
   title: {
-    default: "MediFlow AI | Intelligent Healthcare Triage Platform",
-    template: "%s | MediFlow AI",
+    default: "CareSlot AI | Intelligent Healthcare Triage Platform",
+    template: "%s | CareSlot AI",
   },
   description:
     "AI-powered medical triage and patient management system. Rapid symptom assessment, automated emergency prioritization, and real-time clinical workflows.",
@@ -50,10 +50,11 @@ export const metadata: Metadata = {
     "doctor queue",
     "hospital workflow",
     "AI symptom checker",
+    "CareSlot AI",
   ],
-  authors: [{ name: "MediFlow Health Technologies" }],
-  creator: "MediFlow AI",
-  publisher: "MediFlow Health Technologies",
+  authors: [{ name: "CareSlot AI Technologies" }],
+  creator: "CareSlot AI",
+  publisher: "CareSlot AI Technologies",
   formatDetection: {
     email: false,
     address: false,
@@ -65,9 +66,9 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://mediflow-ai.vercel.app",
-    siteName: "MediFlow AI",
-    title: "MediFlow AI | Intelligent Healthcare Triage Platform",
+    url: "https://careslot-ai.vercel.app",
+    siteName: "CareSlot AI",
+    title: "CareSlot AI | Intelligent Healthcare Triage Platform",
     description:
       "Real-time medical triage reducing emergency wait times by 70%, prioritizing acute care, and empowering clinicians.",
     images: [
@@ -75,17 +76,17 @@ export const metadata: Metadata = {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "MediFlow AI — Intelligent Clinical Triage Platform",
+        alt: "CareSlot AI — Intelligent Clinical Triage Platform",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "MediFlow AI | Intelligent Healthcare Triage",
+    title: "CareSlot AI | Intelligent Healthcare Triage",
     description:
       "Rapid symptom assessment, automated emergency prioritization, and real-time clinical workflows.",
     images: ["/og-image.png"],
-    creator: "@MediFlowAI",
+    creator: "@CareSlotAI",
   },
   icons: {
     icon: [

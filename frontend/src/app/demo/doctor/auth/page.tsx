@@ -37,7 +37,7 @@ export default function DoctorAuthPage() {
   // Auto-redirect if already logged in as doctor
   useEffect(() => {
     try {
-      const token = localStorage.getItem("mediflow_doctor_token");
+      const token = localStorage.getItem("careslot_doctor_token") || localStorage.getItem("mediflow_doctor_token");
       if (token) router.replace("/demo/doctor");
     } catch { }
   }, [router]);
@@ -86,6 +86,8 @@ export default function DoctorAuthPage() {
       }
 
       // Use doctor-specific keys to avoid overwriting patient session
+      localStorage.setItem("careslot_doctor_token", res.token);
+      localStorage.setItem("careslot_doctor_user", JSON.stringify(res.user));
       localStorage.setItem("mediflow_doctor_token", res.token);
       localStorage.setItem("mediflow_doctor_user", JSON.stringify(res.user));
       setRole("doctor");
@@ -111,8 +113,8 @@ export default function DoctorAuthPage() {
           </h2>
           <p className="text-secondary text-sm text-center mt-1 leading-relaxed px-4">
             {mode === "login"
-              ? "Enter your credentials to access the MediFlow dashboard."
-              : "Register your professional profile to join MediFlow network."}
+              ? "Enter your credentials to access the CareSlot dashboard."
+              : "Register your professional profile to join CareSlot network."}
           </p>
 
           <div className="flex bg-bgSoft p-1 rounded-xl mt-6 relative z-10 w-full mb-6 max-w-sm mx-auto">

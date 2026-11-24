@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Activity, Menu, X, ArrowRight } from "lucide-react";
 import { useTheme } from "./ThemeProvider";
+import { CareSlotLogo } from "@/components/ui/CareSlotLogo";
 
 const navLinks = [
   { label: "Home", href: "/#hero" },
@@ -32,14 +33,7 @@ export function Navbar() {
           dark:bg-primary/95 dark:border-white/10"
       >
         {/* Logo */}
-        <Link href="/" className="flex items-center gap-2.5 shrink-0 group">
-          <div className="w-8 h-8 rounded-lg bg-accent/20 dark:bg-accent/30 flex items-center justify-center text-accent group-hover:scale-105 transition-transform">
-            <Activity className="w-5 h-5 text-accent" />
-          </div>
-          <span className="font-display font-bold text-xl text-primary dark:text-white tracking-tight">
-            MediFlow <span className="text-accent">AI</span>
-          </span>
-        </Link>
+        <CareSlotLogo href="/" size="md" />
 
         {/* Desktop nav links */}
         <div className="hidden lg:flex items-center gap-8">

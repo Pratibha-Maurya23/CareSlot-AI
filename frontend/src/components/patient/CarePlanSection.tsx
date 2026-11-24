@@ -12,7 +12,7 @@ import { healthHistoryApi } from "@/lib/api";
 
 interface CarePlan {
   summary: string;
-  risk: "LOW" | "MEDIUM" | "HIGH";
+  risk: "NORMAL" | "HIGH" | "EMERGENCY" | "LOW" | "MEDIUM";
   confidence: number;
   specialist: string;
   actions: string[];
@@ -25,7 +25,7 @@ interface CarePlan {
 /* ── default empty-state plan ── */
 const DEFAULT_PLAN: CarePlan = {
   summary: "Complete your AI health assessment via the chat on the right to receive a personalised care plan.",
-  risk: "LOW",
+  risk: "NORMAL",
   confidence: 0,
   specialist: "General Physician",
   actions: [
@@ -38,38 +38,44 @@ const DEFAULT_PLAN: CarePlan = {
 };
 
 const riskConfig = {
+  NORMAL: { label: "Low Risk", border: "border-l-emerald-500", badge: "bg-emerald-50 text-emerald-700 border-emerald-200", icon: <CheckCircle size={16} />, step: "border-emerald-500" },
+  HIGH: { label: "High Risk", border: "border-l-amber-500", badge: "bg-amber-50 text-amber-700 border-amber-200", icon: <AlertTriangle size={16} />, step: "border-amber-500" },
+  EMERGENCY: { label: "Emergency Risk", border: "border-l-red-500", badge: "bg-red-50 text-red-700 border-red-200", icon: <ShieldAlert size={16} />, step: "border-red-500" },
   LOW: { label: "Low Risk", border: "border-l-emerald-500", badge: "bg-emerald-50 text-emerald-700 border-emerald-200", icon: <CheckCircle size={16} />, step: "border-emerald-500" },
   MEDIUM: { label: "Medium Risk", border: "border-l-amber-500", badge: "bg-amber-50 text-amber-700 border-amber-200", icon: <AlertTriangle size={16} />, step: "border-amber-500" },
-  HIGH: { label: "High Risk", border: "border-l-red-500", badge: "bg-red-50 text-red-700 border-red-200", icon: <ShieldAlert size={16} />, step: "border-red-500" },
 };
 
 function buildPlanFromHistory(record: Record<string, unknown>): CarePlan {
-  const risk = (record.riskLevel as string || "").toLowerCase();
-  const normalizedRisk: "LOW" | "MEDIUM" | "HIGH" =
-    risk.includes("high") || risk.includes("critical") ? "HIGH"
-      : risk.includes("moderate") || risk.includes("medium") ? "MEDIUM"
-        : "LOW";
+  const risk = (record.riskLevel as string || "").toUpperCase();
+  const normalizedRisk: "EMERGENCY" | "HIGH" | "NORMAL" =
+    risk.includes("EMERGENCY") || risk.includes("CRITICAL") ? "EMERGENCY"
+      : risk.includes("HIGH") || risk.includes("MEDIUM") || risk.includes("WARNING") ? "HIGH"
+        : "NORMAL";
 
   const suggestions = (record.suggestions as string[]) || [];
+  const rawConf = typeof record.confidence === "number" ? record.confidence : 0.87;
+  const confidence = rawConf > 1 ? Math.round(rawConf) : Math.round(rawConf * 100);
 
   return {
     summary: (record.aiSummary as string) || `Based on your reported symptoms (${record.symptoms}), our AI has completed its assessment.`,
     risk: normalizedRisk,
-    confidence: typeof record.confidence === "number" ? Math.round(record.confidence * 100) : 87,
+    confidence,
     specialist: (record.specialist as string) || "General Physician",
-    actions: suggestions.length > 0 ? suggestions : [
-      "Rest and avoid physical exertion",
-      "Stay hydrated — drink 8–10 glasses of water daily",
-      "Monitor your symptoms every 4 hours",
-      "Avoid self-medicating without professional advice",
-      "Seek emergency care if symptoms worsen suddenly",
-    ],
-    followUp: record.appointmentBooked
-      ? `✅ Appointment booked with ${record.bookedDoctor} (${record.bookedSpecialization}) on ${record.bookedTime}.`
-      : normalizedRisk === "HIGH"
-        ? "Seek medical attention immediately or within the next 24 hours."
-        : normalizedRisk === "MEDIUM"
-          ? "Book an appointment within the next 2–3 days."
+    actions: normalizedRisk === "EMERGENCY"
+      ? ["Call 108 now", "Do not drive yourself"]
+      : suggestions.length > 0 ? suggestions : [
+          "Rest and avoid physical exertion",
+          "Stay hydrated — drink 8–10 glasses of water daily",
+          "Monitor your symptoms every 4 hours",
+          "Avoid self-medicating without professional advice",
+          "Seek emergency care if symptoms worsen suddenly",
+        ],
+    followUp: normalizedRisk === "EMERGENCY"
+      ? "Go to the nearest emergency department immediately. Do not wait."
+      : record.appointmentBooked
+        ? `✅ Appointment booked with ${record.bookedDoctor} (${record.bookedSpecialization}) on ${record.bookedTime}.`
+        : normalizedRisk === "HIGH"
+          ? "Seek medical attention immediately or within the next 24 hours."
           : "Schedule a routine check-up within the next 1–2 weeks.",
     reason: (record.severity as string) || undefined,
     appointmentBooked: record.appointmentBooked as boolean,
@@ -84,7 +90,11 @@ export function CarePlanSection() {
 
   const loadPlan = async () => {
     try {
-      const u = JSON.parse(localStorage.getItem("mediflow_user") || "{}");
+      const u = JSON.parse(
+        localStorage.getItem("careslot_user") ||
+        localStorage.getItem("mediflow_user") ||
+        "{}"
+      );
       if (u?.id) {
         const res = await healthHistoryApi.getAll(u.id);
         const history = res.data?.filter((r: any) => r.type === "assessment");
@@ -164,8 +174,8 @@ export function CarePlanSection() {
             </span>
             {hasData && (
               <p className="text-[13px] text-[#64748B]">
-                {plan.risk === "HIGH" ? "Requires immediate medical attention." :
-                  plan.risk === "MEDIUM" ? "Monitor closely and consult a doctor soon." :
+                {plan.risk === "EMERGENCY" ? "Requires immediate emergency care." :
+                  plan.risk === "HIGH" ? "Requires immediate medical attention." :
                     "Manageable with self-care and routine follow-up."}
               </p>
             )}

@@ -90,7 +90,7 @@ export default function Dashboard() {
   // Read logged-in doctor info
   useEffect(() => {
     try {
-      const stored = localStorage.getItem('mediflow_doctor_user');
+      const stored = localStorage.getItem('careslot_doctor_user') || localStorage.getItem('mediflow_doctor_user');
       if (stored) setDoctorUser(JSON.parse(stored));
     } catch { /* ignore */ }
   }, []);

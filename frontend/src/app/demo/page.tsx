@@ -34,10 +34,10 @@ export default function DemoRoleSelection() {
       <PageContainer maxWidth="lg" className="flex flex-col items-center py-16 animate-fadeUp">
         <div className="text-center">
           <p className="text-accent font-semibold text-xs tracking-widest uppercase">
-            MEDIFLOW AI DEMO
+            CARESLOT AI DEMO
           </p>
           <h1 className="font-display text-4xl text-primary font-bold mt-2">
-            How will you use MediFlow today?
+            How will you use CareSlot AI today?
           </h1>
           <p className="font-sans text-secondary text-base mt-3 max-w-md mx-auto text-center leading-relaxed">
             Select your role to enter the live demo environment. Explore the full AI triage flow.

@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const runtime = "edge";
-export const alt = "MediFlow AI - Intelligent Healthcare Triage Platform";
+export const alt = "CareSlot AI - Intelligent Healthcare Scheduling & Clinical Triage Platform";
 export const size = {
   width: 1200,
   height: 630,
@@ -54,7 +54,7 @@ export default async function Image() {
               fontSize: "32px",
             }}
           >
-            +
+            C+
           </div>
           <span
             style={{
@@ -64,7 +64,7 @@ export default async function Image() {
               letterSpacing: "-0.5px",
             }}
           >
-            MediFlow AI
+            CareSlot AI
           </span>
           <span
             style={{
@@ -80,7 +80,7 @@ export default async function Image() {
               letterSpacing: "1.5px",
             }}
           >
-            Clinical Triage Intelligence
+            Intelligent Triage &amp; Slot Management
           </span>
         </div>
 
@@ -106,7 +106,7 @@ export default async function Image() {
               margin: 0,
             }}
           >
-            Real-time medical triage reducing emergency wait times by 70%, prioritizing acute care, and empowering clinicians.
+            Real-time medical triage reducing emergency wait times by 70%, optimizing appointment slot allocation, and empowering clinicians.
           </p>
         </div>
 
@@ -121,7 +121,7 @@ export default async function Image() {
             width: "100%",
           }}
         >
-          {["HIPAA Compliant", "< 90s Triage Speed", "Manchester Triage Protocols", "Live Doctor Queue"].map(
+          {["HIPAA Compliant", "< 90s Triage Speed", "Smart Slot Booking", "Live Doctor Queue"].map(
             (badge) => (
               <div
                 key={badge}

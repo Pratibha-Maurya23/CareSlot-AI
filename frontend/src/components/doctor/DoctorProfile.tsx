@@ -10,7 +10,7 @@ export default function DoctorProfile() {
 
   useEffect(() => {
     try {
-      const stored = localStorage.getItem('mediflow_doctor_user');
+      const stored = localStorage.getItem('careslot_doctor_user') || localStorage.getItem('mediflow_doctor_user');
       if (stored) {
         const u = JSON.parse(stored);
         setDoctorUser(u);

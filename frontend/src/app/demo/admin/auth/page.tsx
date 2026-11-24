@@ -21,7 +21,7 @@ export default function AdminAuthPage() {
 
   useEffect(() => {
     try {
-      const token = localStorage.getItem("mediflow_admin_token");
+      const token = localStorage.getItem("careslot_admin_token") || localStorage.getItem("mediflow_admin_token");
       if (token) router.replace("/demo/admin");
     } catch { }
   }, [router]);
@@ -52,6 +52,8 @@ export default function AdminAuthPage() {
          throw new Error("Access denied. Admin privileges required.");
       }
 
+      localStorage.setItem("careslot_admin_token", res.token);
+      localStorage.setItem("careslot_admin_user", JSON.stringify(res.user));
       localStorage.setItem("mediflow_admin_token", res.token);
       localStorage.setItem("mediflow_admin_user", JSON.stringify(res.user));
       setRole("admin");

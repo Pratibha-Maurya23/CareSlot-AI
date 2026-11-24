@@ -27,12 +27,18 @@ export default function PatientAppointmentsPage() {
 
   useEffect(() => {
     // Guard: must be logged in
-    const token = typeof window !== "undefined" ? localStorage.getItem("mediflow_token") : null;
+    const token = typeof window !== "undefined"
+      ? (localStorage.getItem("careslot_token") || localStorage.getItem("mediflow_token"))
+      : null;
     if (!token) { router.replace("/demo/patient/auth"); return; }
 
     // Get display name from cache
     try {
-      const u = JSON.parse(localStorage.getItem("mediflow_user") || "{}");
+      const u = JSON.parse(
+        localStorage.getItem("careslot_user") ||
+        localStorage.getItem("mediflow_user") ||
+        "{}"
+      );
       if (u?.name) setUserName(u.name);
     } catch { /* ignore */ }
 
@@ -48,7 +54,7 @@ export default function PatientAppointmentsPage() {
   useEffect(() => {
     const loadRecommended = () => {
       try {
-        const stored = localStorage.getItem("mediflow_recommended_doctors");
+        const stored = localStorage.getItem("careslot_recommended_doctors") || localStorage.getItem("mediflow_recommended_doctors");
         if (stored) {
           setRecommendedDoctors(JSON.parse(stored));
         } else {
@@ -71,7 +77,11 @@ export default function PatientAppointmentsPage() {
     try {
       let patientId = null;
       try {
-        const u = JSON.parse(localStorage.getItem("mediflow_user") || "{}");
+        const u = JSON.parse(
+          localStorage.getItem("careslot_user") ||
+          localStorage.getItem("mediflow_user") ||
+          "{}"
+        );
         if (u?.id) patientId = u.id;
       } catch { /* ignore */ }
 
@@ -82,7 +92,7 @@ export default function PatientAppointmentsPage() {
     } catch {
       // Fallback to localStorage
       try {
-        const stored = localStorage.getItem("mediflow_appointments");
+        const stored = localStorage.getItem("careslot_appointments") || localStorage.getItem("mediflow_appointments");
         if (stored) setAppointments(JSON.parse(stored));
       } catch { /* ignore */ }
     } finally {
@@ -111,7 +121,11 @@ export default function PatientAppointmentsPage() {
     try {
       let patientId = null;
       try {
-        const u = JSON.parse(localStorage.getItem("mediflow_user") || "{}");
+        const u = JSON.parse(
+          localStorage.getItem("careslot_user") ||
+          localStorage.getItem("mediflow_user") ||
+          "{}"
+        );
         if (u?.id) patientId = u.id;
       } catch { /* ignore */ }
 
@@ -148,6 +162,7 @@ export default function PatientAppointmentsPage() {
       if (reason === "AI Recommended Booking") {
         const updated = recommendedDoctors.filter((d: any) => d._id !== doc._id);
         setRecommendedDoctors(updated);
+        localStorage.setItem("careslot_recommended_doctors", JSON.stringify(updated));
         localStorage.setItem("mediflow_recommended_doctors", JSON.stringify(updated));
       } else {
         // Direct Booking from Search

@@ -38,7 +38,7 @@ export default function PatientHistoryPage() {
 
   useEffect(() => {
     try {
-      const storedUser = localStorage.getItem("mediflow_user");
+      const storedUser = localStorage.getItem("careslot_user") || localStorage.getItem("mediflow_user");
       if (!storedUser) { router.replace("/demo/patient/auth"); return; }
       setUser(JSON.parse(storedUser));
       loadTimeline();
@@ -55,7 +55,11 @@ export default function PatientHistoryPage() {
 
   const loadTimeline = async () => {
     try {
-      const u = JSON.parse(localStorage.getItem("mediflow_user") || "{}");
+      const u = JSON.parse(
+        localStorage.getItem("careslot_user") ||
+        localStorage.getItem("mediflow_user") ||
+        "{}"
+      );
       if (!u?.id) return;
 
       const res = await healthHistoryApi.getAll(u.id);

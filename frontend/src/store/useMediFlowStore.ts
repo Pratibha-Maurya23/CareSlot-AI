@@ -27,7 +27,7 @@ interface FormData {
   additionalNotes: string;
 }
 
-interface MediFlowState {
+export interface CareSlotState {
   role: "patient" | "doctor" | null;
   patientInfo: PatientInfo;
   healthHistory: HealthHistory;
@@ -39,6 +39,8 @@ interface MediFlowState {
   setFormData: (data: FormData) => void;
   reset: () => void;
 }
+
+export type MediFlowState = CareSlotState;
 
 const defaultHealthHistory: HealthHistory = {
   age: "",
@@ -61,7 +63,7 @@ const defaultPatientInfo: PatientInfo = {
   height: "", weight: "", bloodGroup: "", gender: "",
 };
 
-export const useMediFlowStore = create<MediFlowState>()(
+export const useCareSlotStore = create<CareSlotState>()(
   persist(
     (set) => ({
       role: null,
@@ -83,11 +85,14 @@ export const useMediFlowStore = create<MediFlowState>()(
         }),
     }),
     {
-      name: "mediflow-session",
+      name: "careslot-session",
       partialize: (state) =>
         Object.fromEntries(
           Object.entries(state).filter(([key]) => key !== "reset")
-        ) as MediFlowState,
+        ) as CareSlotState,
     }
   )
 );
+
+// Backward compatibility alias
+export const useMediFlowStore = useCareSlotStore;

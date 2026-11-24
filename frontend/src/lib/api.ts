@@ -1,9 +1,9 @@
 /**
- * MediFlow AI — Centralized API Client
+ * CareSlot AI — Centralized API Client
  *
  * All calls to the backend go through this file.
  * DO NOT put any database logic or server-side code in the frontend.
- * Token is read from localStorage key 'mediflow_token'.
+ * Token is read from localStorage key 'careslot_token' (with mediflow_token fallback).
  */
 
 const BASE_URL =
@@ -16,12 +16,25 @@ function getToken(): string | null {
   // Use doctor token when on doctor portal pages, patient token otherwise
   const path = window.location.pathname;
   if (path.startsWith("/demo/doctor") || path.startsWith("/doctor")) {
-    return localStorage.getItem("mediflow_doctor_token") || localStorage.getItem("mediflow_token");
+    return (
+      localStorage.getItem("careslot_doctor_token") ||
+      localStorage.getItem("mediflow_doctor_token") ||
+      localStorage.getItem("careslot_token") ||
+      localStorage.getItem("mediflow_token")
+    );
   }
   if (path.startsWith("/demo/admin") || path.startsWith("/admin")) {
-    return localStorage.getItem("mediflow_admin_token") || localStorage.getItem("mediflow_token");
+    return (
+      localStorage.getItem("careslot_admin_token") ||
+      localStorage.getItem("mediflow_admin_token") ||
+      localStorage.getItem("careslot_token") ||
+      localStorage.getItem("mediflow_token")
+    );
   }
-  return localStorage.getItem("mediflow_token");
+  return (
+    localStorage.getItem("careslot_token") ||
+    localStorage.getItem("mediflow_token")
+  );
 }
 
 function authHeaders(): HeadersInit {
@@ -255,6 +268,10 @@ export const authApi = {
       // Ignore errors on logout
     }
     if (typeof window !== "undefined") {
+      localStorage.removeItem("careslot_token");
+      localStorage.removeItem("careslot_doctor_token");
+      localStorage.removeItem("careslot_admin_token");
+      localStorage.removeItem("careslot_user");
       localStorage.removeItem("mediflow_token");
       localStorage.removeItem("mediflow_doctor_token");
       localStorage.removeItem("mediflow_admin_token");

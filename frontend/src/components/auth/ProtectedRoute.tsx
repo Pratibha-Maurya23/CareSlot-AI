@@ -38,6 +38,9 @@ export function ProtectedRoute({
 
       // Check client-side storage & cookie existence
       const hasLocalToken =
+        localStorage.getItem("careslot_token") ||
+        localStorage.getItem("careslot_doctor_token") ||
+        localStorage.getItem("careslot_admin_token") ||
         localStorage.getItem("mediflow_token") ||
         localStorage.getItem("mediflow_doctor_token") ||
         localStorage.getItem("mediflow_admin_token");

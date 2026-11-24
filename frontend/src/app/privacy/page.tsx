@@ -4,8 +4,8 @@ import { Shield, ArrowLeft, Lock, Eye, Database, FileCheck, HelpCircle } from "l
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | MediFlow AI",
-  description: "Learn how MediFlow AI protects, encrypts, and handles your personal health information in compliance with HIPAA and data protection standards.",
+  title: "Privacy Policy | CareSlot AI",
+  description: "Learn how CareSlot AI protects, encrypts, and handles your personal health information in compliance with HIPAA and data protection standards.",
 };
 
 export default function PrivacyPolicyPage() {
@@ -33,7 +33,7 @@ export default function PrivacyPolicyPage() {
             Last Updated: March 2026 • Effective Date: January 1, 2026
           </p>
           <p className="text-base text-primary/80 dark:text-white/80 mt-4 leading-relaxed">
-            MediFlow AI (&ldquo;we&rdquo;, &ldquo;our&rdquo;, or &ldquo;us&rdquo;) is committed to safeguarding patient privacy and confidential health data. This Privacy Policy details our practices concerning data collection, transmission, AI inference processing, and security measures in accordance with HIPAA (Health Insurance Portability and Accountability Act) and applicable global data protection regulations.
+            CareSlot AI (&ldquo;we&rdquo;, &ldquo;our&rdquo;, or &ldquo;us&rdquo;) is committed to safeguarding patient privacy and confidential health data. This Privacy Policy details our practices concerning data collection, transmission, AI inference processing, and security measures in accordance with HIPAA (Health Insurance Portability and Accountability Act) and applicable global data protection regulations.
           </p>
         </div>
 
@@ -50,7 +50,7 @@ export default function PrivacyPolicyPage() {
               </h2>
             </div>
             <p className="text-sm leading-relaxed text-primary/80 dark:text-white/80 mb-3">
-              To deliver intelligent medical triage and appointment routing, MediFlow AI processes the following categories of information:
+              To deliver intelligent medical triage and appointment routing, CareSlot AI processes the following categories of information:
             </p>
             <ul className="list-disc list-inside space-y-2 text-sm text-primary/75 dark:text-white/75 ml-2">
               <li><strong className="text-primary dark:text-white">Patient Clinical Data:</strong> Self-reported symptoms, pain scale ratings, duration, vitals, medical history, allergies, and current medications provided during triage.</li>
@@ -137,8 +137,8 @@ export default function PrivacyPolicyPage() {
               For privacy-related inquiries, HIPAA Business Associate Agreement (BAA) requests, or data deletion queries, contact our dedicated privacy team at:
             </p>
             <div className="mt-4 p-4 rounded-xl bg-bgLight/40 dark:bg-white/5 border border-bgSoft dark:border-white/10 text-sm">
-              <p className="font-semibold text-primary dark:text-white">MediFlow AI Data Privacy Office</p>
-              <p className="text-primary/70 dark:text-white/70 mt-1">Email: <a href="mailto:privacy@mediflow.ai" className="text-accent underline font-medium">privacy@mediflow.ai</a></p>
+              <p className="font-semibold text-primary dark:text-white">CareSlot AI Data Privacy Office</p>
+              <p className="text-primary/70 dark:text-white/70 mt-1">Email: <a href="mailto:privacy@careslot.ai" className="text-accent underline font-medium">privacy@careslot.ai</a></p>
               <p className="text-primary/70 dark:text-white/70">Response Time: Within 24-48 business hours</p>
             </div>
           </div>

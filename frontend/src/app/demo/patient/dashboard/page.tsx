@@ -43,7 +43,11 @@ export default function PatientDashboardPage() {
     try {
       let patientId: string | undefined = undefined;
       try {
-        const u = JSON.parse(localStorage.getItem("mediflow_user") || "{}");
+        const u = JSON.parse(
+          localStorage.getItem("careslot_user") ||
+          localStorage.getItem("mediflow_user") ||
+          "{}"
+        );
         patientId = u.id || u._id;
       } catch {}
 
@@ -58,15 +62,16 @@ export default function PatientDashboardPage() {
         }
         setDashboardStats(stats);
         if (typeof window !== "undefined") {
+          localStorage.setItem("careslot_user", JSON.stringify(profile));
           localStorage.setItem("mediflow_user", JSON.stringify(profile));
         }
       }
     } catch {
       // Offline / cached session fallback
       try {
-        const cached = localStorage.getItem("mediflow_user");
+        const cached = localStorage.getItem("careslot_user") || localStorage.getItem("mediflow_user");
         if (cached) setUser(JSON.parse(cached));
-        const localAppts = localStorage.getItem("mediflow_appointments");
+        const localAppts = localStorage.getItem("careslot_appointments") || localStorage.getItem("mediflow_appointments");
         if (localAppts) {
           const list = JSON.parse(localAppts);
           setUpcomingAppointments(list.filter((a: any) => {
@@ -81,7 +86,9 @@ export default function PatientDashboardPage() {
   };
 
   useEffect(() => {
-    const token = typeof window !== "undefined" ? localStorage.getItem("mediflow_token") : null;
+    const token = typeof window !== "undefined"
+      ? (localStorage.getItem("careslot_token") || localStorage.getItem("mediflow_token"))
+      : null;
     if (!token) {
       router.replace("/demo/patient/auth");
       return;
@@ -89,7 +96,7 @@ export default function PatientDashboardPage() {
 
     // Load cached profile immediately for instant UI render
     try {
-      const cached = localStorage.getItem("mediflow_user");
+      const cached = localStorage.getItem("careslot_user") || localStorage.getItem("mediflow_user");
       if (cached) setUser(JSON.parse(cached));
     } catch {}
 

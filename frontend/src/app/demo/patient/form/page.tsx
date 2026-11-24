@@ -8,7 +8,7 @@ import { Card } from "../../../../components/ui/Card";
 import { Button } from "../../../../components/ui/Button";
 import { InputField } from "../../../../components/ui/InputField";
 import { DemoNavbar } from "../../../../components/layout/DemoNavbar";
-import { useMediFlowStore } from "../../../../store/useMediFlowStore";
+import { useCareSlotStore } from "../../../../store/useCareSlotStore";
 
 const COMMON_SYMPTOMS = [
   "Chest Pain", "Shortness of Breath", "Fever", "Headache",
@@ -35,7 +35,7 @@ const CONDITIONS_OPTIONS = [
 
 export default function PatientFormPage() {
   const router = useRouter();
-  const { patientInfo, setFormData, setHealthHistory } = useMediFlowStore();
+  const { patientInfo, setFormData, setHealthHistory } = useCareSlotStore();
 
   // Symptom fields
   const [symptoms, setSymptoms] = useState("");

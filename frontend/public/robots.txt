@@ -6,4 +6,4 @@ Allow: /terms
 Disallow: /api/
 Disallow: /demo/*/dashboard
 
-Sitemap: https://mediflow-ai.vercel.app/sitemap.xml
+Sitemap: https://careslot-ai.vercel.app/sitemap.xml

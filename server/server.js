@@ -97,7 +97,7 @@ app.use('/api/health-history', healthHistoryRoutes);
 app.get('/api/health', (req, res) => {
   res.json({
     success: true,
-    message: 'MediFlow API is running 🚀',
+    message: 'CareSlot AI API is running 🚀',
     environment: process.env.NODE_ENV,
     timestamp: new Date().toISOString(),
   });
@@ -117,8 +117,8 @@ app.use(errorHandler);
 // ── Start Server ───────────────────────────────────
 const PORT = process.env.PORT || 5000;
 const server = app.listen(PORT, () => {
-  logger.info(`MediFlow Server running on port ${PORT} [Env: ${process.env.NODE_ENV || 'development'}]`);
-  console.log(`\n🚀 MediFlow Server running on http://localhost:${PORT}`);
+  logger.info(`CareSlot AI Server running on port ${PORT} [Env: ${process.env.NODE_ENV || 'development'}]`);
+  console.log(`\n🚀 CareSlot AI Server running on http://localhost:${PORT}`);
   console.log(`   Environment: ${process.env.NODE_ENV}`);
   console.log(`   API Docs:    http://localhost:${PORT}/api/health\n`);
 });

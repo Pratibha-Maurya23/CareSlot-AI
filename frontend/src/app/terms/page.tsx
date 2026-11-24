@@ -4,8 +4,8 @@ import { AlertTriangle, ArrowLeft, FileText, CheckCircle2, Scale, Stethoscope } 
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Terms and Conditions | MediFlow AI",
-  description: "Read the MediFlow AI Terms of Service, clinical triage disclaimers, usage limitations, and healthcare liability conditions.",
+  title: "Terms and Conditions | CareSlot AI",
+  description: "Read the CareSlot AI Terms of Service, clinical triage disclaimers, usage limitations, and healthcare liability conditions.",
 };
 
 export default function TermsPage() {
@@ -33,7 +33,7 @@ export default function TermsPage() {
             Last Updated: March 2026 • Effective Date: January 1, 2026
           </p>
           <p className="text-base text-primary/80 dark:text-white/80 mt-4 leading-relaxed">
-            Please read these Terms and Conditions (&ldquo;Terms&rdquo;) carefully before accessing or using the MediFlow AI platform. By accessing or using our website, AI triage interface, doctor queue dashboard, or demo environments, you agree to be bound by these Terms.
+            Please read these Terms and Conditions (&ldquo;Terms&rdquo;) carefully before accessing or using the CareSlot AI platform. By accessing or using our website, AI triage interface, doctor queue dashboard, or demo environments, you agree to be bound by these Terms.
           </p>
         </div>
 
@@ -46,7 +46,7 @@ export default function TermsPage() {
                 Critical Medical Emergency Disclaimer
               </h2>
               <p className="text-sm text-primary dark:text-white/90 mt-2 leading-relaxed">
-                <strong>MEDIFLOW AI IS NOT A SUBSTITUTE FOR EMERGENCY MEDICAL CARE OR PROFESSIONAL CLINICAL JUDGMENT.</strong> If you believe you are experiencing a life-threatening medical emergency (such as severe chest pain, sudden numbness, anaphylaxis, severe breathing difficulty, or uncontrolled bleeding), immediately call your local emergency dispatch service (<strong>911 in North America, 112 in the EU/India</strong>) or proceed directly to the nearest hospital emergency room.
+                <strong>CARESLOT AI IS NOT A SUBSTITUTE FOR EMERGENCY MEDICAL CARE OR PROFESSIONAL CLINICAL JUDGMENT.</strong> If you believe you are experiencing a life-threatening medical emergency (such as severe chest pain, sudden numbness, anaphylaxis, severe breathing difficulty, or uncontrolled bleeding), immediately call your local emergency dispatch service (<strong>911 in North America, 112 in the EU/India</strong>) or proceed directly to the nearest hospital emergency room.
               </p>
             </div>
           </div>
@@ -65,7 +65,7 @@ export default function TermsPage() {
               </h2>
             </div>
             <p className="text-sm leading-relaxed text-primary/80 dark:text-white/80 mb-3">
-              MediFlow AI provides clinical decision support tools and patient triage queue prioritization. The AI outputs, triage risk scores (Emergency, High, Normal), and suggested specialist departments are:
+              CareSlot AI provides clinical decision support tools and patient triage queue prioritization. The AI outputs, triage risk scores (Emergency, High, Normal), and suggested specialist departments are:
             </p>
             <ul className="list-disc list-inside space-y-2 text-sm text-primary/75 dark:text-white/75 ml-2">
               <li>Designed to assist licensed healthcare providers in organizing patient queues.</li>
@@ -105,7 +105,7 @@ export default function TermsPage() {
               </h2>
             </div>
             <p className="text-sm leading-relaxed text-primary/80 dark:text-white/80">
-              The MediFlow AI platform, including its proprietary triage classification algorithms, user interface, brand assets, SOAP documentation pipelines, and visual designs, is the exclusive intellectual property of MediFlow AI. No rights or licenses are granted except the limited, non-exclusive right to use the platform as intended.
+              The CareSlot AI platform, including its proprietary triage classification algorithms, user interface, brand assets, SOAP documentation pipelines, and visual designs, is the exclusive intellectual property of CareSlot AI. No rights or licenses are granted except the limited, non-exclusive right to use the platform as intended.
             </p>
           </div>
 
@@ -120,7 +120,7 @@ export default function TermsPage() {
               </h2>
             </div>
             <p className="text-sm leading-relaxed text-primary/80 dark:text-white/80">
-              To the maximum extent permitted by applicable law, MediFlow AI and its affiliates, directors, and employees shall not be liable for any indirect, incidental, punitive, or consequential damages resulting from the delay of care, reliance on AI priority estimates, or technical service interruptions. Users agree that healthcare decisions must be validated by qualified human medical professionals.
+              To the maximum extent permitted by applicable law, CareSlot AI and its affiliates, directors, and employees shall not be liable for any indirect, incidental, punitive, or consequential damages resulting from the delay of care, reliance on AI priority estimates, or technical service interruptions. Users agree that healthcare decisions must be validated by qualified human medical professionals.
             </p>
           </div>
 
@@ -130,7 +130,7 @@ export default function TermsPage() {
               5. Modifications and Contact
             </h2>
             <p className="text-sm leading-relaxed text-primary/80 dark:text-white/80">
-              We reserve the right to revise these Terms at any time. Updates will be indicated by the &ldquo;Last Updated&rdquo; date above. For questions regarding these Terms, contact our legal counsel team at <a href="mailto:legal@mediflow.ai" className="text-accent underline font-medium">legal@mediflow.ai</a>.
+              We reserve the right to revise these Terms at any time. Updates will be indicated by the &ldquo;Last Updated&rdquo; date above. For questions regarding these Terms, contact our legal counsel team at <a href="mailto:legal@careslot.ai" className="text-accent underline font-medium">legal@careslot.ai</a>.
             </p>
           </div>
         </div>

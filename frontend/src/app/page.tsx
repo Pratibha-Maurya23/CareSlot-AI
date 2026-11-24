@@ -79,7 +79,7 @@ function HeroSection() {
             className="font-sans text-base lg:text-lg leading-relaxed max-w-lg mt-6
               text-primary/80 dark:text-white/80"
           >
-            MediFlow AI is the intelligence layer that triages patients in real
+            CareSlot AI is the intelligence layer that triages patients in real
             time — reducing wait times, prioritizing emergencies, and empowering
             doctors with instant insights.
           </p>
@@ -130,7 +130,7 @@ function HeroSection() {
               <span className="w-3 h-3 rounded-full bg-yellow-400" />
               <span className="w-3 h-3 rounded-full bg-green-400" />
               <span className="ml-auto text-xs text-gray-400 dark:text-white/40 font-mono">
-                MediFlow AI · Live
+                CareSlot AI · Live
               </span>
             </div>
 
@@ -143,7 +143,7 @@ function HeroSection() {
               {/* Chat header */}
               <div className="flex items-center gap-2">
                 <span className="font-display font-semibold text-primary dark:text-white flex-1">
-                  MediFlow AI Chat
+                  CareSlot AI Chat
                 </span>
                 <span className="w-2 h-2 bg-success rounded-full animate-pulse" />
                 <span className="text-success text-xs font-medium">Live</span>
@@ -156,7 +156,7 @@ function HeroSection() {
                     bg-bgLight text-primary
                     dark:bg-white/10 dark:text-white"
                 >
-                  Hello! I'm MediFlow AI. What symptoms are you experiencing
+                  Hello! I'm CareSlot AI. What symptoms are you experiencing
                   today?
                 </div>
                 <div
@@ -320,7 +320,7 @@ function HowItWorksSection() {
           From Symptom to Solution — In Minutes
         </h2>
         <p className="text-secondary dark:text-white/70 text-lg mt-3 max-w-2xl mx-auto">
-          MediFlow AI connects patients, triage AI, and doctors in one seamless
+          CareSlot AI connects patients, triage AI, and doctors in one seamless
           real-time flow.
         </p>
       </div>
@@ -565,7 +565,7 @@ function TestimonialsSection() {
   const testimonials = [
     {
       quote:
-        "MediFlow cut our average triage time from 12 minutes to under 90 seconds. Emergency response has never been faster.",
+        "CareSlot AI cut our average triage time from 12 minutes to under 90 seconds. Emergency response has never been faster.",
       name: "Dr. Priya Sharma",
       role: "Chief of Emergency Medicine, Apollo Delhi",
       initials: "PS",
@@ -703,7 +703,7 @@ function Footer() {
         <div>
           <Link href="/" className="font-display font-bold text-white text-lg flex items-center gap-2">
             <Activity className="w-5 h-5 text-accent" />
-            MediFlow AI
+            CareSlot <span className="text-accent">AI</span>
           </Link>
           <p className="text-white/60 text-xs mt-1">
             Intelligent Triage &amp; Clinical Queue Optimization
@@ -719,14 +719,14 @@ function Footer() {
           <Link href="/demo" className="hover:text-white transition-colors duration-150">
             Live Demo
           </Link>
-          <a href="mailto:support@mediflow.ai" className="hover:text-white transition-colors duration-150">
+          <a href="mailto:support@careslot.ai" className="hover:text-white transition-colors duration-150">
             Contact Support
           </a>
         </div>
       </div>
 
       <div className="border-t border-white/10 mt-8 pt-6 flex flex-col md:flex-row justify-between items-center gap-3 text-xs text-white/50 max-w-7xl mx-auto">
-        <p>© {new Date().getFullYear()} MediFlow AI Technologies. All rights reserved.</p>
+        <p>© {new Date().getFullYear()} CareSlot AI Technologies. All rights reserved.</p>
         <p className="text-[11px] text-white/40 text-center md:text-right">
           Emergency notice: In case of acute medical emergencies, immediately call 112 or 911.
         </p>

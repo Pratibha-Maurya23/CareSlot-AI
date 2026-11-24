@@ -20,7 +20,7 @@ export default function DoctorLayout({ children }: { children: React.ReactNode }
 
   useEffect(() => {
     if (isAuthPage) return;
-    const token = localStorage.getItem("mediflow_doctor_token");
+    const token = localStorage.getItem("careslot_doctor_token") || localStorage.getItem("mediflow_doctor_token");
     if (!token) {
       router.replace("/demo/doctor/auth");
     } else {
@@ -48,7 +48,7 @@ export default function DoctorLayout({ children }: { children: React.ReactNode }
     activeTab = "profile";
   }
 
-  const meta = PAGE_META[pathname as keyof typeof PAGE_META] || { title: 'MediFlow', subtitle: 'Healthcare System' };
+  const meta = PAGE_META[pathname as keyof typeof PAGE_META] || { title: 'CareSlot AI', subtitle: 'Healthcare System' };
 
   return (
     <div className="min-h-screen bg-slate-50">

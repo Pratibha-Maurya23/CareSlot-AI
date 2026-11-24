@@ -12,6 +12,8 @@ import {
 } from "lucide-react";
 import { cn } from "../../lib/utils";
 
+import { CareSlotLogo } from "../ui/CareSlotLogo";
+
 const navItems = [
   { label: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
   { label: "Patients", href: "/patients", icon: Users },
@@ -26,10 +28,8 @@ export const Sidebar = () => {
   return (
     <aside className="bg-primary text-white h-full w-64 flex flex-col p-4" aria-label="Sidebar navigation">
       {/* Logo */}
-      <div className="mb-8 px-3 pt-2">
-        <span className="font-display text-sm font-semibold text-white/80 tracking-wide uppercase">
-          MediFlow AI
-        </span>
+      <div className="mb-6 px-2 pt-2">
+        <CareSlotLogo size="sm" showText={true} textClassName="text-white" />
       </div>
 
       {/* Nav items */}
