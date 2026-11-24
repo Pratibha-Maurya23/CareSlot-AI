@@ -7,6 +7,7 @@ const SessionSchema = new mongoose.Schema({
   triageResult:        { type: Object },
   decisionResult:      { type: Object },
   agentTrace:          [mongoose.Schema.Types.Mixed],
+  patientContext:      { type: mongoose.Schema.Types.Mixed },
   status:              { type: String, default: 'active' },
   patientName:         { type: String },
   patientId:           { type: String },
