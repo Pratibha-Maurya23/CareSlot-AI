@@ -1,6 +1,7 @@
 const path = require('path');
 require('dotenv').config({ path: path.resolve(__dirname, '../.env') });
 const { Pinecone } = require('@pinecone-database/pinecone');
+const logger = require('../utils/logger');
 
 let index = null;
 
@@ -42,7 +43,7 @@ async function retrieveContext(query, topK = 5) {
             text: m.chunk_text || m.text || '',
         }));
     } catch (err) {
-        console.warn('RAG retrieval failed:', err.message);
+        logger.error(`Pinecone retrieval failed: ${err.message}`);
         return [];
     }
 }

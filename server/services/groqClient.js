@@ -1,4 +1,5 @@
 const Groq = require('groq-sdk');
+const logger = require('../utils/logger');
 const groq = new Groq({ apiKey: process.env.GROQ_API_KEY || 'gsk_placeholder_key' });
 
 // Original: system + single user message
@@ -19,7 +20,7 @@ const callLLMMessages = async (messages) => {
     });
     return completion.choices[0].message.content;
   } catch (err) {
-    console.error('Groq API Error:', err.message);
+    logger.error(`LLM (Groq) request failed: status=${err.status} message=${err.message}`);
     return "Could you tell me more about your symptoms?";
   }
 };

@@ -79,7 +79,7 @@ const getPatient = async (req, res, next) => {
 const createPatient = async (req, res, next) => {
   try {
     const patient = await Patient.create(req.body);
-    logger.info(`Patient registered: ID ${patient._id} (${patient.name})`);
+    logger.info(`Patient registered: ID ${patient._id}`);
     res.status(201).json({
       success: true,
       message: 'Patient registered successfully.',
@@ -107,7 +107,7 @@ const updatePatient = async (req, res, next) => {
       return res.status(404).json({ success: false, message: 'Patient not found.' });
     }
 
-    logger.info(`Patient updated: ID ${patient._id} (${patient.name})`);
+    logger.info(`Patient updated: ID ${patient._id}`);
     res.json({
       success: true,
       message: 'Patient updated successfully.',

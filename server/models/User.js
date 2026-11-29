@@ -30,7 +30,7 @@ const UserSchema = new mongoose.Schema(
     specialization: { type: String, default: '' },
     phone: { type: String, default: '' },
     avatar: { type: String, default: '' },
-    isActive: { type: Boolean, default: true },
+    isActive: { type: Boolean, default: true }
   },
   { timestamps: true }
 );

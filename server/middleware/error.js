@@ -5,8 +5,9 @@ const errorHandler = (err, req, res, next) => {
   let error = { ...err };
   error.message = err.message;
 
-  // Log error using centralized logger
-  logger.error(`Error on ${req.method} ${req.originalUrl || req.url}`, err);
+  // Log method, path, status and err.message only (never request body or headers)
+  const status = err.statusCode || (err.name === 'CastError' ? 404 : (err.code === 11000 || err.name === 'ValidationError') ? 400 : (err.name === 'JsonWebTokenError' || err.name === 'TokenExpiredError') ? 401 : 500);
+  logger.error(`${req.method} ${req.path || req.originalUrl || req.url} ${status} - ${err.message}`);
 
   // Mongoose bad ObjectId
   if (err.name === 'CastError') {

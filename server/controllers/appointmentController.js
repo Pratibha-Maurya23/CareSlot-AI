@@ -125,7 +125,7 @@ const createAppointment = async (req, res, next) => {
       );
     }
 
-    logger.info(`Appointment booked successfully: ID ${appointment._id} for patient ${appointment.patientName || appointment.patient} with doctor ${appointment.doctor || 'unassigned'}`);
+    logger.info(`Appointment booked successfully: ID ${appointment._id} for patient ${appointment.patient || 'unknown'} with doctor ${appointment.doctor || 'unassigned'}`);
 
     res.status(201).json({
       success: true,

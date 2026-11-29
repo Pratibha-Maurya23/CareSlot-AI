@@ -91,7 +91,7 @@ const triageAgent = async (symptoms, history, patientContext = null, symptomsEn 
   logger.debug(`RAG retrieval query: ${retrievalQuery}`);
 
   const items = await retrieveContext(retrievalQuery, 5);
-  logger.debug(`RAG top titles: ${items.map(i => i.title).join(', ')}`);
+  logger.agent(`RAG top titles: ${items.map(i => i.title).join(', ')}`);
 
   let userMessage = `
     Patient symptoms: ${symptoms}
@@ -267,7 +267,8 @@ const safetyCheck = (symptoms, history) => {
     }
     if (lastAssistantIdx !== -1) {
       const lastAssistantMsg = history[lastAssistantIdx].content || '';
-      if (MENTIONS_HARM_REGEX.test(lastAssistantMsg)) {
+      const isRelatedPrompt = /^Earlier you reported\b/i.test(lastAssistantMsg);
+      if (!isRelatedPrompt && MENTIONS_HARM_REGEX.test(lastAssistantMsg)) {
         const nextUserTurn = (history || []).slice(lastAssistantIdx + 1).find(t => t.role === 'user');
         if (nextUserTurn && nextUserTurn.content) {
           if (!isClearNo(nextUserTurn.content)) {
@@ -334,6 +335,7 @@ const runAgentLoop = async (session) => {
   const safety = safetyCheck(symptoms, conversationHistory);
   if (safety) {
     logger.warn(`Safety check triggered (${safety.triage.risk}) for session ${session._id}`);
+    logger.agent(`Safety check triggered: session=${session._id} risk=${safety.triage.risk}`);
 
     if (!session.agentTrace) session.agentTrace = [];
     session.agentTrace.push({
@@ -359,7 +361,7 @@ const runAgentLoop = async (session) => {
   // ── Controller: agent decides whether to ask or triage ──────────────────
   const c = await controllerAgent(symptoms, conversationHistory, questionCount, patientContext);
 
-  logger.debug(`Controller decision for session ${session._id}: decision=${c.decision}, red_flag=${c.red_flag}, confidence=${c.confidence}, missing=${JSON.stringify(c.missing)}`);
+  logger.agent(`Controller decision: session=${session._id} decision=${c.decision} red_flag=${c.red_flag} confidence=${c.confidence} missing=${JSON.stringify(c.missing)}`);
 
   // Related earlier assessments (within 30 days) chosen by the controller
   const relatedPriors = patientContext && Array.isArray(patientContext.priorAssessments)

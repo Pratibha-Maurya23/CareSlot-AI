@@ -26,7 +26,8 @@ router.post('/start', optionalProtect, async (req, res, next) => {
       questionCount: 0
     });
 
-    logger.info(`Triage session started: ${session._id} for patient: ${session.patientName}`);
+    logger.info(`Triage session started: ${session._id}`);
+    logger.debug(`Triage session ${session._id} started for patient: ${session.patientName}`);
 
     // Run agent immediately
     const agentResult = await runAgentLoop(session);
@@ -68,11 +69,12 @@ router.post('/respond', async (req, res, next) => {
       session.status = 'completed';
       await session.save();
       logger.info(`Triage session completed: ${session._id} with risk: ${agentResult.triage?.risk || 'UNKNOWN'}`);
+      logger.agent(`Triage completed: session=${session._id} risk=${agentResult.triage?.risk || 'UNKNOWN'}`);
     }
 
     res.json({ success: true, agentResult });
   } catch (error) {
-    logger.error(`Error in triage response for session ${req.body.sessionId}`, error);
+    logger.error(`Error in triage response for session ${req.body.sessionId}: ${error.message}`);
     next(error);
   }
 });

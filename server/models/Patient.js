@@ -34,22 +34,22 @@ const PatientSchema = new mongoose.Schema(
       required: [true, 'Patient name is required'],
       trim: true,
     },
-    age:        { type: String, default: '' },
-    gender:     { type: String, default: '' },
-    phone:      { type: String, default: '' },
-    address:    { type: String, default: '' },
+    age: { type: String, default: '' },
+    gender: { type: String, default: '' },
+    phone: { type: String, default: '' },
+    address: { type: String, default: '' },
     bloodGroup: { type: String, default: '' },
 
     // ── Health profile ────────────────────────────────────────────
-    height:     { type: String, default: '' },
-    weight:     { type: String, default: '' },
+    height: { type: String, default: '' },
+    weight: { type: String, default: '' },
     conditions: { type: [String], default: [] },
-    medications:{ type: String, default: '' },
-    allergies:  { type: String, default: '' },
+    medications: { type: String, default: '' },
+    allergies: { type: String, default: '' },
 
     // ── Clinical fields (set by doctors) ──────────────────────────
-    condition:    { type: String, default: '' },
-    medicalHistory:{ type: String, default: '' },
+    condition: { type: String, default: '' },
+    medicalHistory: { type: String, default: '' },
     priority: {
       type: String,
       enum: ['emergency', 'warning', 'success'],
@@ -66,13 +66,13 @@ const PatientSchema = new mongoose.Schema(
     },
     vitals: {
       bloodPressure: { type: String, default: '' },
-      heartRate:     { type: Number, default: null },
-      temperature:   { type: Number, default: null },
-      spo2:          { type: Number, default: null },
-      weight:        { type: Number, default: null },
-      height:        { type: Number, default: null },
+      heartRate: { type: Number, default: null },
+      temperature: { type: Number, default: null },
+      spo2: { type: Number, default: null },
+      weight: { type: Number, default: null },
+      height: { type: Number, default: null },
     },
-    isActive: { type: Boolean, default: true },
+    isActive: { type: Boolean, default: true }
   },
   { timestamps: true }
 );

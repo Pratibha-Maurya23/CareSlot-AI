@@ -21,40 +21,40 @@ const getCookieOptions = () => ({
 
 // Helper: format patient response (all health fields)
 const formatPatient = (p) => ({
-  id:           p._id,
-  patientId:    p.patientId,
-  name:         p.name,
-  email:        p.email,
-  role:         'patient',
-  phone:        p.phone,
-  age:          p.age,
-  height:       p.height,
-  weight:       p.weight,
-  bloodGroup:   p.bloodGroup,
-  gender:       p.gender,
-  conditions:   p.conditions,
-  medications:  p.medications,
-  allergies:    p.allergies,
-  address:      p.address,
-  priority:     p.priority,
-  status:       p.status,
+  id: p._id,
+  patientId: p.patientId,
+  name: p.name,
+  email: p.email,
+  role: 'patient',
+  phone: p.phone,
+  age: p.age,
+  height: p.height,
+  weight: p.weight,
+  bloodGroup: p.bloodGroup,
+  gender: p.gender,
+  conditions: p.conditions,
+  medications: p.medications,
+  allergies: p.allergies,
+  address: p.address,
+  priority: p.priority,
+  status: p.status,
 });
 
 // Helper: format doctor response
 const formatDoctor = (d) => ({
-  id:              d._id,
-  doctorId:        d.doctorId,
-  name:            d.name,
-  email:           d.email,
-  role:            d.role || 'doctor',
-  specialization:  d.specialization,
-  phone:           d.phone,
-  qualification:   d.qualification,
-  experience:      d.experience,
-  department:      d.department,
+  id: d._id,
+  doctorId: d.doctorId,
+  name: d.name,
+  email: d.email,
+  role: d.role || 'doctor',
+  specialization: d.specialization,
+  phone: d.phone,
+  qualification: d.qualification,
+  experience: d.experience,
+  department: d.department,
   consultationFee: d.consultationFee,
-  bio:             d.bio,
-  rating:          d.rating,
+  bio: d.bio,
+  rating: d.rating,
 });
 
 // @desc    Register a new patient
@@ -71,29 +71,29 @@ const register = async (req, res, next) => {
     // Check if patient already exists
     const existing = await Patient.findOne({ email });
     if (existing) {
-      logger.warn(`Patient registration failed: email already exists (${email})`);
+      logger.warn('Patient registration failed: email already exists');
       return res.status(400).json({ success: false, message: 'Email already registered.' });
     }
 
     // Create patient in patients collection
     const patient = await Patient.create({
       name, email, password,
-      age:         age         || '',
-      height:      height      || '',
-      weight:      weight      || '',
-      bloodGroup:  bloodGroup  || '',
-      gender:      gender      || '',
-      conditions:  conditions  || [],
+      age: age || '',
+      height: height || '',
+      weight: weight || '',
+      bloodGroup: bloodGroup || '',
+      gender: gender || '',
+      conditions: conditions || [],
       medications: medications || '',
-      allergies:   allergies   || '',
-      address:     address     || '',
-      phone:       phone       || '',
+      allergies: allergies || '',
+      address: address || '',
+      phone: phone || '',
     });
 
     const token = generateToken(patient._id);
     res.cookie('token', token, getCookieOptions());
 
-    logger.info(`New patient registered: ${patient.email} (ID: ${patient._id})`);
+    logger.info(`New patient registered: ID ${patient._id}`);
 
     res.status(201).json({
       success: true,
@@ -119,7 +119,7 @@ const registerDoctor = async (req, res, next) => {
     // Check if doctor already exists
     const existing = await Doctor.findOne({ email });
     if (existing) {
-      logger.warn(`Doctor registration failed: email already exists (${email})`);
+      logger.warn('Doctor registration failed: email already exists');
       return res.status(400).json({ success: false, message: 'Email already registered.' });
     }
 
@@ -127,16 +127,16 @@ const registerDoctor = async (req, res, next) => {
     const doctor = await Doctor.create({
       name, email, password, phone,
       specialization,
-      qualification:   qualification || '',
-      experience:      experience || 0,
-      department:      department || '',
+      qualification: qualification || '',
+      experience: experience || 0,
+      department: department || '',
       consultationFee: consultationFee || 500,
     });
 
     const token = generateToken(doctor._id);
     res.cookie('token', token, getCookieOptions());
 
-    logger.info(`New doctor registered: ${doctor.email} (ID: ${doctor._id})`);
+    logger.info(`New doctor registered: ID ${doctor._id}`);
 
     res.status(201).json({
       success: true,
@@ -166,12 +166,12 @@ const login = async (req, res, next) => {
       const isMatch = await patient.matchPassword(password);
       if (isMatch) {
         if (!patient.isActive) {
-          logger.warn(`Login rejected: patient account deactivated (${email})`);
+          logger.warn(`Login rejected: patient account deactivated (ID: ${patient._id})`);
           return res.status(401).json({ success: false, message: 'Account has been deactivated.' });
         }
         const token = generateToken(patient._id);
         res.cookie('token', token, getCookieOptions());
-        logger.info(`Patient logged in: ${patient.email}`);
+        logger.info(`Patient logged in: ID ${patient._id}`);
         return res.json({
           success: true,
           message: 'Login successful.',
@@ -187,12 +187,12 @@ const login = async (req, res, next) => {
       const isMatch = await doctor.matchPassword(password);
       if (isMatch) {
         if (!doctor.isActive) {
-          logger.warn(`Login rejected: doctor account deactivated (${email})`);
+          logger.warn(`Login rejected: doctor account deactivated (ID: ${doctor._id})`);
           return res.status(401).json({ success: false, message: 'Doctor account deactivated.' });
         }
         const token = generateToken(doctor._id);
         res.cookie('token', token, getCookieOptions());
-        logger.info(`Doctor logged in: ${doctor.email}`);
+        logger.info(`Doctor logged in: ID ${doctor._id}`);
         return res.json({
           success: true,
           message: 'Login successful (Doctor Access).',
@@ -209,7 +209,7 @@ const login = async (req, res, next) => {
       if (isMatch) {
         const token = generateToken(systemUser._id);
         res.cookie('token', token, getCookieOptions());
-        logger.info(`Admin logged in: ${systemUser.email}`);
+        logger.info(`Admin logged in: ID ${systemUser._id}`);
         return res.json({
           success: true,
           message: 'Login successful (Admin Access).',
@@ -224,7 +224,7 @@ const login = async (req, res, next) => {
       }
     }
 
-    logger.warn(`Failed login attempt for email: ${email}`);
+    logger.warn('Failed login attempt');
     return res.status(401).json({ success: false, message: 'Invalid email or password.' });
   } catch (error) {
     next(error);
@@ -253,7 +253,7 @@ const logout = async (req, res) => {
 // @access  Private
 const getMe = async (req, res) => {
   const u = req.user;
-  
+
   if (u.role === 'doctor') {
     return res.json({
       success: true,
@@ -267,33 +267,5 @@ const getMe = async (req, res) => {
   });
 };
 
-// @desc    Change password
-// @route   PUT /api/auth/change-password
-// @access  Private
-const changePassword = async (req, res, next) => {
-  try {
-    const { currentPassword, newPassword } = req.body;
-    let userModel = req.user.role === 'doctor' ? Doctor : Patient;
 
-    const user = await userModel.findById(req.user._id).select('+password');
-    if (!user) {
-      return res.status(404).json({ success: false, message: 'User not found.' });
-    }
-
-    const isMatch = await user.matchPassword(currentPassword);
-    if (!isMatch) {
-      logger.warn(`Password change failed for user: ${req.user.email || req.user._id} (incorrect current password)`);
-      return res.status(400).json({ success: false, message: 'Current password is incorrect.' });
-    }
-
-    user.password = newPassword;
-    await user.save();
-
-    logger.info(`Password updated successfully for user: ${req.user.email || req.user._id}`);
-    res.json({ success: true, message: 'Password updated successfully.' });
-  } catch (error) {
-    next(error);
-  }
-};
-
-module.exports = { register, registerDoctor, login, logout, getMe, changePassword };
+module.exports = { register, registerDoctor, login, logout, getMe };

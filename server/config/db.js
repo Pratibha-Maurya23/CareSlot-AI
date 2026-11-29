@@ -9,6 +9,18 @@ try {
   // Ignore if unable to override DNS
 }
 
+mongoose.connection.on('error', (err) => {
+  logger.error(`MongoDB connection error: ${err.message}`);
+});
+
+mongoose.connection.on('disconnected', () => {
+  logger.warn('MongoDB disconnected');
+});
+
+mongoose.connection.on('reconnected', () => {
+  logger.info('MongoDB reconnected');
+});
+
 const connectDB = async () => {
   try {
     const uri = process.env.MONGO_URI;
@@ -17,7 +29,7 @@ const connectDB = async () => {
     logger.info(`MongoDB Connected successfully to ${conn.connection.host}`);
     console.log(`✅ MongoDB Connected: ${conn.connection.host}`);
   } catch (error) {
-    logger.error('MongoDB Connection Error', error);
+    logger.error(`MongoDB Connection Error: ${error.message}`);
     console.error(`❌ MongoDB Connection Error: ${error.message}`);
   }
 };
