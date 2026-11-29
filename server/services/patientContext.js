@@ -137,7 +137,7 @@ const buildHistoryText = (ctx) => {
 
   if (ctx.priorAssessments && ctx.priorAssessments.length > 0) {
     const list = ctx.priorAssessments
-      .map(a => `${a.daysAgo} days ago - ${a.symptoms} (${a.risk})`)
+      .map((a, i) => `#${i + 1} ${a.daysAgo} days ago - ${a.symptoms} (${a.risk})`)
       .join('; ');
     parts.push(`Prior assessments: ${list}.`);
   }
