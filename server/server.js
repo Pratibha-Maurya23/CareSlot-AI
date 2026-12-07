@@ -27,7 +27,7 @@ const app = express();
 // ── Middleware ─────────────────────────────────────
 // CORS — allow requests from frontend with credentials
 const allowedOrigins = process.env.CLIENT_URL
-  ? [process.env.CLIENT_URL]
+  ? process.env.CLIENT_URL.split(',').map((u) => u.trim().replace(/\/$/, '')).filter(Boolean)
   : ['http://localhost:3000', 'http://127.0.0.1:3000'];
 
 app.use(cors({
