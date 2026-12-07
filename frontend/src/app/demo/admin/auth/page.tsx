@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ShieldCheck, Lock, Mail } from "lucide-react";
 import { PageContainer } from "../../../../components/ui/PageContainer";
@@ -109,6 +110,12 @@ export default function AdminAuthPage() {
               leftIcon={<Lock size={16} />}
               required
             />
+
+            <div className="text-right">
+              <Link href="/forgot-password" className="text-sm text-accent hover:underline font-medium">
+                Forgot password?
+              </Link>
+            </div>
           </div>
 
           <Button

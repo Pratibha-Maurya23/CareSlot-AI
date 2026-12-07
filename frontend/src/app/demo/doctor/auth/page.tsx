@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Stethoscope, Lock, Mail, ShieldCheck, User, Phone, Briefcase, GraduationCap, Building2, CreditCard } from "lucide-react";
 import { PageContainer } from "../../../../components/ui/PageContainer";
@@ -250,7 +251,7 @@ export default function DoctorAuthPage() {
                 <input type="checkbox" id="remember" className="rounded border-bgSoft text-accent focus:ring-accent" />
                 <label htmlFor="remember" className="text-sm text-primary/70 cursor-pointer">Remember me</label>
               </div>
-              <a href="#" className="text-sm text-accent hover:underline font-medium">Forgot password?</a>
+              <Link href="/forgot-password" className="text-sm text-accent hover:underline font-medium">Forgot password?</Link>
             </div>
           )}
 

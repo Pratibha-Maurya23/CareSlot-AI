@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   UserCircle, User, Mail, Lock, Ruler, Weight, Droplets,
@@ -188,6 +189,13 @@ export default function PatientAuthPage() {
               </div>
               {errors.password && <p className="text-danger text-xs mt-1.5">{errors.password}</p>}
               {mode === "signup" && !errors.password && <p className="text-primary/50 text-xs mt-1.5">Minimum 6 characters</p>}
+              {mode === "login" && (
+                <div className="text-right mt-1.5">
+                  <Link href="/forgot-password" className="text-sm text-accent hover:underline font-medium">
+                    Forgot password?
+                  </Link>
+                </div>
+              )}
             </div>
 
             {/* ── SIGN-UP EXTENDED FIELDS ── */}

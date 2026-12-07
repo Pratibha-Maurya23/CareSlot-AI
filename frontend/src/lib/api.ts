@@ -261,6 +261,12 @@ export const authApi = {
 
   me: () => get<{ success: boolean; user: AuthResponse["user"] }>("/api/auth/me"),
 
+  forgotPassword: (data: { email: string }) =>
+    post<{ success: boolean; message: string }>("/api/auth/forgot-password", data),
+
+  resetPassword: (data: { token: string; password: string }) =>
+    post<{ success: boolean; message: string }>("/api/auth/reset-password", data),
+
   logout: async () => {
     try {
       await post<{ success: boolean; message: string }>("/api/auth/logout", {});

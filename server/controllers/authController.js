@@ -1,4 +1,6 @@
+const crypto = require('crypto');
 const jwt = require('jsonwebtoken');
+const nodemailer = require('nodemailer');
 const Patient = require('../models/Patient');
 const Doctor = require('../models/Doctor');
 const User = require('../models/User');
@@ -268,4 +270,125 @@ const getMe = async (req, res) => {
 };
 
 
-module.exports = { register, registerDoctor, login, logout, getMe };
+const FORGOT_PASSWORD_MSG = 'If an account exists, a reset link has been sent';
+const RESET_INVALID_MSG = 'Reset link is invalid or has expired';
+
+// Helper: send password reset email (or dev console fallback)
+const sendResetEmail = async (toEmail, resetUrl) => {
+  const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, MAIL_FROM } = process.env;
+
+  if (!SMTP_HOST || !SMTP_HOST.trim()) {
+    if (process.env.NODE_ENV === 'development') {
+      console.log(`Password reset link (dev): ${resetUrl}`);
+    } else {
+      logger.error('Password reset email not sent: SMTP configuration missing');
+    }
+    return;
+  }
+
+  const port = Number(SMTP_PORT) || 587;
+  const transporter = nodemailer.createTransport({
+    host: SMTP_HOST,
+    port,
+    secure: port === 465,
+    ...(SMTP_USER && SMTP_PASS ? { auth: { user: SMTP_USER, pass: SMTP_PASS } } : {}),
+  });
+
+  await transporter.sendMail({
+    from: MAIL_FROM || SMTP_USER || 'no-reply@careslot.ai',
+    to: toEmail,
+    subject: 'CareSlot AI — Password Reset',
+    text: `You requested a password reset. Open this link within 15 minutes:\n\n${resetUrl}\n\nIf you did not request this, please ignore this email.`,
+    html: `<p>You requested a password reset. Click the link below within 15 minutes:</p><p><a href="${resetUrl}">Reset Password</a></p><p>If you did not request this, please ignore this email.</p>`,
+  });
+};
+
+// @desc    Request password reset link
+// @route   POST /api/auth/forgot-password
+// @access  Public
+const forgotPassword = async (req, res, next) => {
+  try {
+    const rawEmail = req.body?.email;
+    const email = typeof rawEmail === 'string' ? rawEmail.trim().toLowerCase() : '';
+
+    if (email) {
+      const account =
+        (await Patient.findOne({ email })) ||
+        (await Doctor.findOne({ email })) ||
+        (await User.findOne({ email }));
+
+      if (account) {
+        const token = crypto.randomBytes(32).toString('hex');
+        account.resetPasswordToken = crypto.createHash('sha256').update(token).digest('hex');
+        account.resetPasswordExpires = new Date(Date.now() + 15 * 60 * 1000);
+        await account.save();
+
+        const clientUrl = (process.env.CLIENT_URL || 'http://localhost:3000').replace(/\/$/, '');
+        const resetUrl = `${clientUrl}/reset-password?token=${token}`;
+
+        try {
+          await sendResetEmail(account.email, resetUrl);
+        } catch (mailErr) {
+          logger.error(`Password reset email delivery failed: code=${mailErr.code || 'UNKNOWN'}`);
+        }
+      }
+    }
+
+    return res.status(200).json({ success: true, message: FORGOT_PASSWORD_MSG });
+  } catch (error) {
+    next(error);
+  }
+};
+
+// @desc    Reset password with valid single-use token
+// @route   POST /api/auth/reset-password
+// @access  Public
+const resetPassword = async (req, res, next) => {
+  try {
+    const { token, password } = req.body || {};
+
+    if (!token || typeof token !== 'string') {
+      return res.status(400).json({ success: false, message: RESET_INVALID_MSG });
+    }
+
+    const hashedToken = crypto.createHash('sha256').update(token).digest('hex');
+    const query = {
+      resetPasswordToken: hashedToken,
+      resetPasswordExpires: { $gt: Date.now() },
+    };
+
+    const account =
+      (await Patient.findOne(query).select('+resetPasswordToken +resetPasswordExpires')) ||
+      (await Doctor.findOne(query).select('+resetPasswordToken +resetPasswordExpires')) ||
+      (await User.findOne(query).select('+resetPasswordToken +resetPasswordExpires'));
+
+    if (!account) {
+      logger.warn('Password reset rejected: invalid or expired token');
+      return res.status(400).json({ success: false, message: RESET_INVALID_MSG });
+    }
+
+    if (
+      typeof password !== 'string' ||
+      password.length < 8 ||
+      !/[a-zA-Z]/.test(password) ||
+      !/[0-9]/.test(password)
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: 'Password must be at least 8 characters and contain at least one letter and one number.',
+      });
+    }
+
+    account.password = password;
+    account.resetPasswordToken = undefined;
+    account.resetPasswordExpires = undefined;
+    await account.save();
+
+    logger.info(`Password reset completed: ID ${account._id}`);
+    return res.status(200).json({ success: true, message: 'Password has been reset successfully.' });
+  } catch (error) {
+    next(error);
+  }
+};
+
+module.exports = { register, registerDoctor, login, logout, getMe, forgotPassword, resetPassword };

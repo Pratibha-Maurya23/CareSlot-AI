@@ -72,7 +72,9 @@ const PatientSchema = new mongoose.Schema(
       weight: { type: Number, default: null },
       height: { type: Number, default: null },
     },
-    isActive: { type: Boolean, default: true }
+    isActive: { type: Boolean, default: true },
+    resetPasswordToken: { type: String, select: false },
+    resetPasswordExpires: { type: Date, select: false },
   },
   { timestamps: true }
 );
